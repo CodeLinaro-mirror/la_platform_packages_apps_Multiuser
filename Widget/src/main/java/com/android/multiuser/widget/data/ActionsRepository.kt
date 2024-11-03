@@ -14,13 +14,16 @@
  * limitations under the License.
  */
 
-package com.android.multiuser.widget.model
+package com.android.multiuser.widget.data
 
-sealed interface MultiuserWidgetState {
-    object Error : MultiuserWidgetState
-    object Loading : MultiuserWidgetState
+import android.content.Context
+import com.android.multiuser.widget.data.model.Action
+import com.android.multiuser.widget.R
+
+class ActionsRepository(private val context: Context) {
+    fun getAddUserAction() = Action(
+        title = context.getString(R.string.add_user_button_title),
+        contentDescription = context.getString(R.string.add_user_button_content_description),
+        resourceId = R.drawable.person_add,
+    )
 }
-
-data class MultiuserWidgetModel(
-    val items: List<GridItemInfo>,
-) : MultiuserWidgetState
