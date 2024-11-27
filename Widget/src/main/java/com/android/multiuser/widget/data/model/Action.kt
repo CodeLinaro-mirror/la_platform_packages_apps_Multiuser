@@ -14,12 +14,10 @@
  * limitations under the License.
  */
 
-package com.android.multiuser.widget.model
+package com.android.multiuser.widget.data.model
 
-data class GridItemInfo(
-    val iconUri: String,
-    val id: Int,
+data class Action (
     val title: String,
-    val iconDescription: String,
-    val isSelected: Boolean,
+    val contentDescription: String?,
+    val resourceId: Int,
 )
