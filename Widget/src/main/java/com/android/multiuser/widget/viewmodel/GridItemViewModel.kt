@@ -16,7 +16,10 @@
 
 package com.android.multiuser.widget.viewmodel
 
+import androidx.glance.action.Action
+
 sealed class GridItemViewModel(
     open val title: String,
     open val contentDescription: String?,
+    open val action: Action
 )

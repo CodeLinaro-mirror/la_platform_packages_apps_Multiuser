@@ -16,23 +16,29 @@
 
 package com.android.multiuser.widget
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.multiuser.Flags
-import androidx.compose.runtime.collectAsState
+
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.GlanceId
 import androidx.glance.GlanceTheme
+import androidx.glance.appwidget.LocalAppWidgetOptions
+
 import com.android.multiuser.widget.domain.ILoadUsersUseCase
 import com.android.multiuser.widget.domain.LoadUsersFromServerUseCase
 import com.android.multiuser.widget.data.ActionsRepository
 import com.android.multiuser.widget.data.ImageRepository
-import com.android.multiuser.widget.data.IntentRepository
 import com.android.multiuser.widget.data.UsersRepository
+import com.android.multiuser.widget.ui.SystemUiColorProviders
 import com.android.multiuser.widget.ui.view.LayoutView
 import com.android.multiuser.widget.ui.view.layout.ErrorLayout
 import com.android.multiuser.widget.ui.view.layout.LoadingLayout
@@ -48,30 +54,42 @@ class MultiuserWidget : GlanceAppWidget() {
 
   override suspend fun provideGlance(context: Context, id: GlanceId) {
     val userManager = MultiuserWidgetUtil.getUserManager(context)
-    val useCase: ILoadUsersUseCase = LoadUsersFromServerUseCase(
-      UsersRepository(userManager, MultiuserWidgetUtil.getActivityManager(context)),
-      ActionsRepository(context.resources),
-      ImageRepository(userManager, context.resources),
-      IntentRepository(context.resources)
-    )
+    val activityManager = MultiuserWidgetUtil.getActivityManager(context)
 
     provideContent {
-      GlanceTheme { Content(UsersViewModel(useCase)) }
+    val widgetCategory = LocalAppWidgetOptions.current
+      .getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY)
+      val useCase: ILoadUsersUseCase = LoadUsersFromServerUseCase(
+        UsersRepository(userManager, activityManager, context.contentResolver),
+        ActionsRepository(context.resources),
+        ImageRepository(userManager, context.resources),
+        widgetCategory
+      )
+      GlanceTheme(colors = SystemUiColorProviders) { Content(UsersViewModel(useCase)) }
     }
   }
 
   @Composable
   private fun Content(viewModel: UsersViewModel) {
     val uiState by viewModel.uiState.collectAsState()
+    val lastUpdateState = remember { mutableStateOf(0L) }
+    val lastUpdate by lastUpdateState
     val scope = rememberCoroutineScope()
 
-    when (uiState) {
-      is UiState.Invalid ->
-        scope.launch { viewModel.reload() }
+    scope.launch {
+      viewModel.lastUpdate.collect { latest ->
+        if(lastUpdateState.value < latest) {
+          lastUpdateState.value = latest
+          viewModel.setUiState(UiState.Invalid)
+        }
+      }
+    }
 
+    when (uiState) {
+      is UiState.Invalid -> scope.launch { viewModel.reload() }
       is UiState.Loading -> LoadingLayout()
       is UiState.Success -> {
-        if (Flags.widgetCurrentUserView()) {
+        if (Flags.widgetScalingBugfix()) {
           LayoutView(viewModel)
         } else {
           MultiuserWidgetLayout(viewModel)

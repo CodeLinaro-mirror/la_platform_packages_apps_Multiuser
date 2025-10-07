@@ -16,10 +16,9 @@
 
 package com.android.multiuser.widget.viewmodel
 
-import android.content.Intent
 import android.graphics.Bitmap
+import androidx.glance.action.Action
 import com.android.multiuser.widget.domain.LoadUserAvatarUseCase
-import com.android.multiuser.widget.domain.UserSwitchUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,8 +30,8 @@ class UserViewModel(
     val isSelected: Boolean,
     val enabled: Boolean,
     private val loadAvatarUseCase: LoadUserAvatarUseCase,
-    private val userSwitchUseCase: UserSwitchUseCase
-) : GridItemViewModel(name, contentDescription) {
+    override val action: Action
+) : GridItemViewModel(name, contentDescription, action) {
     private val _uiState = MutableStateFlow<UiState>(UiState.Success)
     private val _bitmap = MutableStateFlow<Bitmap?>(null)
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
@@ -66,11 +65,6 @@ class UserViewModel(
         _uiState.value = UiState.Loading
         _bitmap.value = loadAvatarUseCase()
         _uiState.value = UiState.Success
-    }
-
-    //callback: (List<User>) -> Unit
-    fun switch(showError: (intent: Intent) -> Unit) {
-        userSwitchUseCase()?.let { showError(it) }
     }
 
     fun invalidate() {

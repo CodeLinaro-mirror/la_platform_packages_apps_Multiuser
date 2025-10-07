@@ -16,15 +16,12 @@
 
 package com.android.multiuser.widget.domain
 
-import android.content.Intent
-
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import androidx.glance.action.Action
 
 import com.android.multiuser.widget.data.IUsersRepository
 import com.android.multiuser.widget.data.IntentRepository
 import com.android.multiuser.widget.data.model.UserSwitchRestrictions
+import com.android.multiuser.widget.domain.interactions.*
 
 /**
  * Returns a dialog that is displayed when user switching is not restricted or unsuccessful.
@@ -32,14 +29,15 @@ import com.android.multiuser.widget.data.model.UserSwitchRestrictions
 class UserSwitchUseCase(private val userId: Int,
     private val usersRepo: IUsersRepository,
     private val intentRepo: IntentRepository) {
-    operator fun invoke() : Intent? {
+    operator fun invoke(): InteractionUseCase {
         val restriction = usersRepo.checkUserSwitchRestrictions()
         if (restriction != UserSwitchRestrictions.NONE) {
-            return intentRepo.getUserSwitchRestrictedIntent(restriction);
+            return StartActivityUseCase(intentRepo.getUserSwitchRestrictedIntent(restriction))
         }
         if (!usersRepo.switchToUser(userId)) {
-            return intentRepo.getUserSwitchRestrictedIntent(UserSwitchRestrictions.UNKNOWN);
+            return StartActivityUseCase(intentRepo.getUserSwitchRestrictedIntent(UserSwitchRestrictions.UNKNOWN))
         }
-        return null
+        return NoInteractionUseCase()
     }
 }
+

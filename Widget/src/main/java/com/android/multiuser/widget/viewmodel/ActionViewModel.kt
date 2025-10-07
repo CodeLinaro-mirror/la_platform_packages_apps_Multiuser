@@ -16,8 +16,11 @@
 
 package com.android.multiuser.widget.viewmodel
 
-data class ActionViewModel (
+import androidx.glance.action.Action
+
+data class ActionViewModel(
     val resourceId: Int,
     override val title: String,
     override val contentDescription: String?,
-) : GridItemViewModel(title, contentDescription)
+    override val action: Action
+) : GridItemViewModel(title, contentDescription, action)
