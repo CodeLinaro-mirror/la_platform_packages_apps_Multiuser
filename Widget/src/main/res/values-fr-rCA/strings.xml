@@ -30,7 +30,7 @@
     <string name="multiuser_widget_title" msgid="7037827548830992353">"Utilisateurs"</string>
     <string name="multiuser_widget_error_message" msgid="894068490052519574">"Échec du chargement du widget."</string>
     <string name="widget_settings_button_content_description" msgid="2218741284324972818">"Accéder aux paramètres des utilisateurs."</string>
-    <string name="widget_switch_work_restriction_dialog_title" msgid="8082066861782920555">"Bloqué conformément à la politique de l\'entreprise"</string>
+    <string name="widget_switch_work_restriction_dialog_title" msgid="8082066861782920555">"Accès bloqué par une politique de l\'entreprise"</string>
     <string name="widget_add_work_restriction_dialog_message" msgid="741989896505806720">"Votre organisation ne vous autorise pas à ajouter des utilisateurs. Pour en savoir plus, communiquez avec votre administrateur informatique."</string>
     <string name="widget_switch_work_restriction_dialog_message" msgid="61778610995021575">"Votre organisation ne vous autorise pas à changer d\'utilisateur. Pour en savoir plus, communiquez avec votre administrateur informatique."</string>
     <string name="widget_switch_failed_dialog_title" msgid="5816196857557284434">"Impossible de changer d\'utilisateur"</string>

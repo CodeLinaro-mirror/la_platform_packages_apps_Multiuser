@@ -30,7 +30,7 @@
     <string name="multiuser_widget_title" msgid="7037827548830992353">"کاربران"</string>
     <string name="multiuser_widget_error_message" msgid="894068490052519574">"ابزاره بار نشد."</string>
     <string name="widget_settings_button_content_description" msgid="2218741284324972818">"رفتن به «تنظیمات کاربران»."</string>
-    <string name="widget_switch_work_restriction_dialog_title" msgid="8082066861782920555">"توسط خط‌مشی کاری مسدود شده است"</string>
+    <string name="widget_switch_work_restriction_dialog_title" msgid="8082066861782920555">"به‌دلیل خط‌مشی کاری مسدود شده"</string>
     <string name="widget_add_work_restriction_dialog_message" msgid="741989896505806720">"سازمان شما اجازه افزودن کاربران را نمی‌دهد. برای کسب اطلاعات بیشتر، با سرپرست فناوری اطلاعات تماس بگیرید."</string>
     <string name="widget_switch_work_restriction_dialog_message" msgid="61778610995021575">"سازمانتان به شما اجازه نمی‌دهد کاربر را تغییر دهید. برای کسب اطلاعات بیشتر، با سرپرست فناوری اطلاعات تماس بگیرید."</string>
     <string name="widget_switch_failed_dialog_title" msgid="5816196857557284434">"کاربر عوض نشد"</string>
