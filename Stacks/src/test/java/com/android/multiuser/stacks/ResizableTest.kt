@@ -17,11 +17,10 @@
 package com.android.multiuser.stacks.test
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.multiuser.stacks.*
+import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.junit.Assert.assertEquals
-import kotlin.test.assertTrue
-import com.android.multiuser.stacks.*
 
 @RunWith(AndroidJUnit4::class)
 class ResizableTest {
@@ -35,11 +34,11 @@ class ResizableTest {
         val r1 = Resizable(11f, 12f)
         val r2 = Resizable(23f, 24f)
         var r3 = r1.add(r2)
-        assertEquals(34f, r3.min)
-        assertEquals(36f, r3.max)
+        assertThat(r3.min).isEqualTo(34f)
+        assertThat(r3.max).isEqualTo(36f)
         r3 = r2.add(r1)
-        assertEquals(34f, r3.min)
-        assertEquals(36f, r3.max)
+        assertThat(r3.min).isEqualTo(34f)
+        assertThat(r3.max).isEqualTo(36f)
     }
 
     // Given a Resizable object with defined min and max values and a float value
@@ -49,8 +48,8 @@ class ResizableTest {
     fun testAddingFloat() {
         val r1 = Resizable(11f, 12f)
         var r2 = r1.add(2f)
-        assertEquals(13f, r2.min)
-        assertEquals(14f, r2.max)
+        assertThat(r2.min).isEqualTo(13f)
+        assertThat(r2.max).isEqualTo(14f)
     }
 
     // Given two Resizable objects with defined min and max values
@@ -62,11 +61,11 @@ class ResizableTest {
         val r1 = Resizable(11f, 12f)
         val r2 = Resizable(23f, 24f)
         var r3 = r1.max(r2)
-        assertEquals(23f, r3.min)
-        assertEquals(24f, r3.max)
+        assertThat(r3.min).isEqualTo(23f)
+        assertThat(r3.max).isEqualTo(24f)
         r3 = r2.max(r1)
-        assertEquals(23f, r3.min)
-        assertEquals(24f, r3.max)
+        assertThat(r3.min).isEqualTo(23f)
+        assertThat(r3.max).isEqualTo(24f)
     }
 
     // Given a Resizable object with defined min and max values and a float scalar
@@ -76,8 +75,8 @@ class ResizableTest {
     fun testTimes() {
         val r1 = Resizable(11f, 12f)
         var r2 = r1.times(2f)
-        assertEquals(22f, r2.min)
-        assertEquals(24f, r2.max)
+        assertThat(r2.min).isEqualTo(22f)
+        assertThat(r2.max).isEqualTo(24f)
     }
 
     // Given a Resizable object with initial min and max values
@@ -96,19 +95,19 @@ class ResizableTest {
         val r1 = Resizable(11f, 18f)
 
         var r2 = r1.increaseMin(15f)
-        assertEquals(15f, r2)
-        assertEquals(15f, r1.min)
-        assertEquals(18f, r1.max)
+        assertThat(r2).isEqualTo(15f)
+        assertThat(r1.min).isEqualTo(15f)
+        assertThat(r1.max).isEqualTo(18f)
 
         r2 = r1.increaseMin(5f)
-        assertEquals(15f, r2)
-        assertEquals(15f, r1.min)
-        assertEquals(18f, r1.max)
+        assertThat(r2).isEqualTo(15f)
+        assertThat(r1.min).isEqualTo(15f)
+        assertThat(r1.max).isEqualTo(18f)
 
         r2 = r1.increaseMin(20f)
-        assertEquals(18f, r2)
-        assertEquals(18f, r1.min)
-        assertEquals(18f, r1.max)
+        assertThat(r2).isEqualTo(18f)
+        assertThat(r1.min).isEqualTo(18f)
+        assertThat(r1.max).isEqualTo(18f)
     }
 
     // Given a Resizable object with stretchToFill set to true
@@ -120,19 +119,19 @@ class ResizableTest {
         val r1 = Resizable(11f, 18f)
         r1.stretchToFill = true
         var r2 = r1.stretchTo(15f)
-        assertEquals(15f, r2)
-        assertEquals(15f, r1.min)
-        assertEquals(15f, r1.max)
+        assertThat(r2).isEqualTo(15f)
+        assertThat(r1.min).isEqualTo(15f)
+        assertThat(r1.max).isEqualTo(15f)
 
         r2 = r1.stretchTo(20f)
-        assertEquals(20f, r2)
-        assertEquals(20f, r1.min)
-        assertEquals(20f, r1.max)
+        assertThat(r2).isEqualTo(20f)
+        assertThat(r1.min).isEqualTo(20f)
+        assertThat(r1.max).isEqualTo(20f)
 
         r2 = r1.stretchTo(5f)
-        assertEquals(5f, r2)
-        assertEquals(5f, r1.min)
-        assertEquals(5f, r1.max)
+        assertThat(r2).isEqualTo(5f)
+        assertThat(r1.min).isEqualTo(5f)
+        assertThat(r1.max).isEqualTo(5f)
     }
 
     // Given a Resizable object with stretchToFill set to false
@@ -144,18 +143,18 @@ class ResizableTest {
         val r1 = Resizable(11f, 18f)
         r1.stretchToFill = false
         var r2 = r1.stretchTo(15f)
-        assertEquals(11f, r2)
-        assertEquals(11f, r1.min)
-        assertEquals(18f, r1.max)
+        assertThat(r2).isEqualTo(11f)
+        assertThat(r1.min).isEqualTo(11f)
+        assertThat(r1.max).isEqualTo(18f)
 
         r2 = r1.stretchTo(20f)
-        assertEquals(11f, r2)
-        assertEquals(11f, r1.min)
-        assertEquals(18f, r1.max)
+        assertThat(r2).isEqualTo(11f)
+        assertThat(r1.min).isEqualTo(11f)
+        assertThat(r1.max).isEqualTo(18f)
 
         r2 = r1.stretchTo(5f)
-        assertEquals(11f, r2)
-        assertEquals(11f, r1.min)
-        assertEquals(18f, r1.max)
+        assertThat(r2).isEqualTo(11f)
+        assertThat(r1.min).isEqualTo(11f)
+        assertThat(r1.max).isEqualTo(18f)
     }
 }

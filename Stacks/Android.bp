@@ -40,7 +40,7 @@ android_test {
         "kotlinx_coroutines_test",
         "flag-junit",
         "androidx.test.runner",
-        "kotlin-test",
+        "truth",
     ],
     kotlincflags: ["-Xjvm-default=all"],
     test_suites: ["general-tests"],

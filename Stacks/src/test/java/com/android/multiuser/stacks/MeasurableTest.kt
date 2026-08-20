@@ -17,11 +17,10 @@
 package com.android.multiuser.stacks.test
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.multiuser.stacks.*
+import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.junit.Assert.assertEquals
-import kotlin.test.assertTrue
-import com.android.multiuser.stacks.*
 
 @RunWith(AndroidJUnit4::class)
 class MeasurableTest {
@@ -43,16 +42,16 @@ class MeasurableTest {
         val m2 = Measurable(r21, r22)
 
         val m3 = m1.add(m2)
-        assertEquals(20f, m3.horizontally.min)
-        assertEquals(27f, m3.horizontally.max)
-        assertEquals(36f, m3.vertically.min)
-        assertEquals(41f, m3.vertically.max)
+        assertThat(m3.horizontally.min).isEqualTo(20f)
+        assertThat(m3.horizontally.max).isEqualTo(27f)
+        assertThat(m3.vertically.min).isEqualTo(36f)
+        assertThat(m3.vertically.max).isEqualTo(41f)
 
         val m4 = m2.add(m1)
-        assertEquals(20f, m4.horizontally.min)
-        assertEquals(27f, m4.horizontally.max)
-        assertEquals(36f, m4.vertically.min)
-        assertEquals(41f, m4.vertically.max)
+        assertThat(m4.horizontally.min).isEqualTo(20f)
+        assertThat(m4.horizontally.max).isEqualTo(27f)
+        assertThat(m4.vertically.min).isEqualTo(36f)
+        assertThat(m4.vertically.max).isEqualTo(41f)
     }
 
     /**
@@ -68,10 +67,10 @@ class MeasurableTest {
         val m1 = Measurable(r11, r12)
 
         val m2 = m1.add(2f)
-        assertEquals(13f, m2.horizontally.min)
-        assertEquals(14f, m2.horizontally.max)
-        assertEquals(25f, m2.vertically.min)
-        assertEquals(26f, m2.vertically.max)
+        assertThat(m2.horizontally.min).isEqualTo(13f)
+        assertThat(m2.horizontally.max).isEqualTo(14f)
+        assertThat(m2.vertically.min).isEqualTo(25f)
+        assertThat(m2.vertically.max).isEqualTo(26f)
     }
 
     /**
@@ -90,10 +89,10 @@ class MeasurableTest {
         val m2 = Measurable(r21, r22)
 
         val m = m1.max(m2)
-        assertEquals(11f, m.horizontally.min)
-        assertEquals(15f, m.horizontally.max)
-        assertEquals(23f, m.vertically.min)
-        assertEquals(24f, m.vertically.max)
+        assertThat(m.horizontally.min).isEqualTo(11f)
+        assertThat(m.horizontally.max).isEqualTo(15f)
+        assertThat(m.vertically.min).isEqualTo(23f)
+        assertThat(m.vertically.max).isEqualTo(24f)
     }
 
     /**
@@ -109,11 +108,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.increaseVerticalMin(100f)
 
-        assertEquals(20f, r)
-        assertEquals(20f, m1.vertically.min)
-        assertEquals(20f, m1.vertically.max)
-        assertEquals(12f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
+        assertThat(r).isEqualTo(20f)
+        assertThat(m1.vertically.min).isEqualTo(20f)
+        assertThat(m1.vertically.max).isEqualTo(20f)
+        assertThat(m1.horizontally.min).isEqualTo(12f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
     }
 
     /**
@@ -129,11 +128,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.increaseVerticalMin(5f)
 
-        assertEquals(10f, r)
-        assertEquals(10f, m1.vertically.min)
-        assertEquals(20f, m1.vertically.max)
-        assertEquals(12f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
+        assertThat(r).isEqualTo(10f)
+        assertThat(m1.vertically.min).isEqualTo(10f)
+        assertThat(m1.vertically.max).isEqualTo(20f)
+        assertThat(m1.horizontally.min).isEqualTo(12f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
     }
 
     /**
@@ -149,11 +148,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.stretchVertically(100f)
 
-        assertEquals(100f, r)
-        assertEquals(100f, m1.vertically.min)
-        assertEquals(100f, m1.vertically.max)
-        assertEquals(23f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
+        assertThat(r).isEqualTo(100f)
+        assertThat(m1.vertically.min).isEqualTo(100f)
+        assertThat(m1.vertically.max).isEqualTo(100f)
+        assertThat(m1.horizontally.min).isEqualTo(23f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
     }
 
     /**
@@ -169,11 +168,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.stretchVertically(100f)
 
-        assertEquals(11f, r)
-        assertEquals(11f, m1.vertically.min)
-        assertEquals(12f, m1.vertically.max)
-        assertEquals(23f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
+        assertThat(r).isEqualTo(11f)
+        assertThat(m1.vertically.min).isEqualTo(11f)
+        assertThat(m1.vertically.max).isEqualTo(12f)
+        assertThat(m1.horizontally.min).isEqualTo(23f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
     }
 
     /**
@@ -189,11 +188,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.increaseHorizontalMin(100f)
 
-        assertEquals(24f, r)
-        assertEquals(24f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
-        assertEquals(10f, m1.vertically.min)
-        assertEquals(20f, m1.vertically.max)
+        assertThat(r).isEqualTo(24f)
+        assertThat(m1.horizontally.min).isEqualTo(24f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
+        assertThat(m1.vertically.min).isEqualTo(10f)
+        assertThat(m1.vertically.max).isEqualTo(20f)
     }
 
     /**
@@ -208,11 +207,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.increaseHorizontalMin(5f)
 
-        assertEquals(12f, r)
-        assertEquals(12f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
-        assertEquals(10f, m1.vertically.min)
-        assertEquals(20f, m1.vertically.max)
+        assertThat(r).isEqualTo(12f)
+        assertThat(m1.horizontally.min).isEqualTo(12f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
+        assertThat(m1.vertically.min).isEqualTo(10f)
+        assertThat(m1.vertically.max).isEqualTo(20f)
     }
 
     /**
@@ -228,11 +227,11 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.stretchHorizontally(100f)
 
-        assertEquals(100f, r)
-        assertEquals(100f, m1.horizontally.min)
-        assertEquals(100f, m1.horizontally.max)
-        assertEquals(11f, m1.vertically.min)
-        assertEquals(12f, m1.vertically.max)
+        assertThat(r).isEqualTo(100f)
+        assertThat(m1.horizontally.min).isEqualTo(100f)
+        assertThat(m1.horizontally.max).isEqualTo(100f)
+        assertThat(m1.vertically.min).isEqualTo(11f)
+        assertThat(m1.vertically.max).isEqualTo(12f)
     }
 
     /**
@@ -248,10 +247,10 @@ class MeasurableTest {
         val m1 = Measurable(horizontal, vertical)
         var r = m1.stretchHorizontally(100f) // The return value of stretchHorizontally is the new min
 
-        assertEquals(12f, r) // Asserting the return value is the original min
-        assertEquals(12f, m1.horizontally.min)
-        assertEquals(24f, m1.horizontally.max)
-        assertEquals(11f, m1.vertically.min)
-        assertEquals(12f, m1.vertically.max)
+        assertThat(r).isEqualTo(12f) // Asserting the return value is the original min
+        assertThat(m1.horizontally.min).isEqualTo(12f)
+        assertThat(m1.horizontally.max).isEqualTo(24f)
+        assertThat(m1.vertically.min).isEqualTo(11f)
+        assertThat(m1.vertically.max).isEqualTo(12f)
     }
 }
