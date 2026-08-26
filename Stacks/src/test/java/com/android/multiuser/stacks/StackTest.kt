@@ -17,11 +17,12 @@
 package com.android.multiuser.stacks.test
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.multiuser.stacks.*
+import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.junit.Assert.assertEquals
-import com.android.multiuser.stacks.*
 
 @RunWith(AndroidJUnit4::class)
 class StackTest {
@@ -92,18 +93,18 @@ class StackTest {
 
         val minSum = padding + smallImageMin + gutter + largeImageMin + padding
         val maxSum = padding + smallImageMax + gutter + largeImageMax + padding
-        assertEquals(minSum, verticalStack.vertically.min)
-        assertEquals(maxSum, verticalStack.vertically.max)
-        assertEquals(minSum, horizontalStack.horizontally.min)
-        assertEquals(maxSum, horizontalStack.horizontally.max)
+        assertThat(verticalStack.vertically.min).isEqualTo(minSum)
+        assertThat(verticalStack.vertically.max).isEqualTo(maxSum)
+        assertThat(horizontalStack.horizontally.min).isEqualTo(minSum)
+        assertThat(horizontalStack.horizontally.max).isEqualTo(maxSum)
 
         // Max of children's cross-axis size + padding
         val minCrossAxis = padding + largeImageMin + padding
         val maxCrossAxis = padding + largeImageMax + padding
-        assertEquals(minCrossAxis, verticalStack.horizontally.min)
-        assertEquals(maxCrossAxis, verticalStack.horizontally.max)
-        assertEquals(minCrossAxis, horizontalStack.vertically.min)
-        assertEquals(maxCrossAxis, horizontalStack.vertically.max)
+        assertThat(verticalStack.horizontally.min).isEqualTo(minCrossAxis)
+        assertThat(verticalStack.horizontally.max).isEqualTo(maxCrossAxis)
+        assertThat(horizontalStack.vertically.min).isEqualTo(minCrossAxis)
+        assertThat(horizontalStack.vertically.max).isEqualTo(maxCrossAxis)
     }
 
     // Given: Two rectangular Measurable items (smallImage, largeImage) with distinct width
@@ -131,10 +132,10 @@ class StackTest {
         val maxWidthSum = padding + smallImageWidthMax + gutter + largeImageWidthMax + padding
         val minHeightSum = padding + smallImageHeightMin + gutter + largeImageHeightMin + padding
         val maxHeightSum = padding + smallImageHeightMax + gutter + largeImageHeightMax + padding
-        assertEquals(minWidthSum, horizontalStack.horizontally.min)
-        assertEquals(maxWidthSum, horizontalStack.horizontally.max)
-        assertEquals(minHeightSum, verticalStack.vertically.min)
-        assertEquals(maxHeightSum, verticalStack.vertically.max)
+        assertThat(horizontalStack.horizontally.min).isEqualTo(minWidthSum)
+        assertThat(horizontalStack.horizontally.max).isEqualTo(maxWidthSum)
+        assertThat(verticalStack.vertically.min).isEqualTo(minHeightSum)
+        assertThat(verticalStack.vertically.max).isEqualTo(maxHeightSum)
 
         val minWidthCross =
             padding + kotlin.math.max(smallImageWidthMin, largeImageWidthMin) + padding
@@ -145,10 +146,10 @@ class StackTest {
         val maxHeightCross =
             padding + kotlin.math.max(smallImageHeightMax, largeImageHeightMax) + padding
 
-        assertEquals(minWidthCross, verticalStack.horizontally.min)
-        assertEquals(maxWidthCross, verticalStack.horizontally.max)
-        assertEquals(minHeightCross, horizontalStack.vertically.min)
-        assertEquals(maxHeightCross, horizontalStack.vertically.max)
+        assertThat(verticalStack.horizontally.min).isEqualTo(minWidthCross)
+        assertThat(verticalStack.horizontally.max).isEqualTo(maxWidthCross)
+        assertThat(horizontalStack.vertically.min).isEqualTo(minHeightCross)
+        assertThat(horizontalStack.vertically.max).isEqualTo(maxHeightCross)
     }
 
     // Given: A Horizontal stack and a Vertical stack, each containing two non-stretchable
@@ -179,15 +180,15 @@ class StackTest {
         verticalStack.increaseVerticalMin(increaseAmount)
 
         // Children should be capped at their max heights
-        assertEquals(smallImageHeightMax, horizontalStack.list.get(0).vertically.min)
-        assertEquals(smallImageHeightMax, horizontalStack.list.get(0).vertically.max)
-        assertEquals(largeImageHeightMax, horizontalStack.list.get(1).vertically.min)
-        assertEquals(largeImageHeightMax, horizontalStack.list.get(1).vertically.max)
+        assertThat(horizontalStack.list.get(0).vertically.min).isEqualTo(smallImageHeightMax)
+        assertThat(horizontalStack.list.get(0).vertically.max).isEqualTo(smallImageHeightMax)
+        assertThat(horizontalStack.list.get(1).vertically.min).isEqualTo(largeImageHeightMax)
+        assertThat(horizontalStack.list.get(1).vertically.max).isEqualTo(largeImageHeightMax)
 
-        assertEquals(smallImageHeightMax, verticalStack.list.get(0).vertically.min)
-        assertEquals(smallImageHeightMax, verticalStack.list.get(0).vertically.max)
-        assertEquals(largeImageHeightMax, verticalStack.list.get(1).vertically.min)
-        assertEquals(largeImageHeightMax, verticalStack.list.get(1).vertically.max)
+        assertThat(verticalStack.list.get(0).vertically.min).isEqualTo(smallImageHeightMax)
+        assertThat(verticalStack.list.get(0).vertically.max).isEqualTo(smallImageHeightMax)
+        assertThat(verticalStack.list.get(1).vertically.min).isEqualTo(largeImageHeightMax)
+        assertThat(verticalStack.list.get(1).vertically.max).isEqualTo(largeImageHeightMax)
 
         // Stack dimensions
         val expectedHStackVertMin =
@@ -195,8 +196,8 @@ class StackTest {
         val expectedVStackVertMin =
             padding + smallImageHeightMax + gutter + largeImageHeightMax + padding
 
-        assertEquals(expectedHStackVertMin, horizontalStack.vertically.min)
-        assertEquals(expectedVStackVertMin, verticalStack.vertically.min)
+        assertThat(horizontalStack.vertically.min).isEqualTo(expectedHStackVertMin)
+        assertThat(verticalStack.vertically.min).isEqualTo(expectedVStackVertMin)
     }
 
     // Given: A Horizontal stack and a Vertical stack, each containing two non-stretchable
@@ -227,15 +228,15 @@ class StackTest {
         verticalStack.increaseHorizontalMin(increaseAmount)
 
         // Children should be capped at their max widths
-        assertEquals(smallImageWidthMax, horizontalStack.list.get(0).horizontally.min)
-        assertEquals(smallImageWidthMax, horizontalStack.list.get(0).horizontally.max)
-        assertEquals(largeImageWidthMax, horizontalStack.list.get(1).horizontally.min)
-        assertEquals(largeImageWidthMax, horizontalStack.list.get(1).horizontally.max)
+        assertThat(horizontalStack.list.get(0).horizontally.min).isEqualTo(smallImageWidthMax)
+        assertThat(horizontalStack.list.get(0).horizontally.max).isEqualTo(smallImageWidthMax)
+        assertThat(horizontalStack.list.get(1).horizontally.min).isEqualTo(largeImageWidthMax)
+        assertThat(horizontalStack.list.get(1).horizontally.max).isEqualTo(largeImageWidthMax)
 
-        assertEquals(smallImageWidthMax, verticalStack.list.get(0).horizontally.min)
-        assertEquals(smallImageWidthMax, verticalStack.list.get(0).horizontally.max)
-        assertEquals(largeImageWidthMax, verticalStack.list.get(1).horizontally.min)
-        assertEquals(largeImageWidthMax, verticalStack.list.get(1).horizontally.max)
+        assertThat(verticalStack.list.get(0).horizontally.min).isEqualTo(smallImageWidthMax)
+        assertThat(verticalStack.list.get(0).horizontally.max).isEqualTo(smallImageWidthMax)
+        assertThat(verticalStack.list.get(1).horizontally.min).isEqualTo(largeImageWidthMax)
+        assertThat(verticalStack.list.get(1).horizontally.max).isEqualTo(largeImageWidthMax)
 
         // Stack dimensions
         val expectedHStackHorizMin =
@@ -243,8 +244,8 @@ class StackTest {
         val expectedVStackHorizMin =
             padding + kotlin.math.max(smallImageWidthMax, largeImageWidthMax) + padding
 
-        assertEquals(expectedHStackHorizMin, horizontalStack.horizontally.min)
-        assertEquals(expectedVStackHorizMin, verticalStack.horizontally.min)
+        assertThat(horizontalStack.horizontally.min).isEqualTo(expectedHStackHorizMin)
+        assertThat(verticalStack.horizontally.min).isEqualTo(expectedVStackHorizMin)
     }
 
     // Given: A Vertical stack configured with `vertically.stretchToFill = true`,
@@ -272,24 +273,24 @@ class StackTest {
         val targetHeight = 200f
         verticalStack.stretchVertically(targetHeight)
 
-        assertEquals(targetHeight, verticalStack.vertically.min)
-        assertEquals(targetHeight, verticalStack.vertically.max)
-        assertEquals(padding + gutter + padding, verticalStack.verticalSpacing.min) // p + g + p
+        assertThat(verticalStack.vertically.min).isEqualTo(targetHeight)
+        assertThat(verticalStack.vertically.max).isEqualTo(targetHeight)
+        assertThat(verticalStack.verticalSpacing.min).isEqualTo(padding + gutter + padding) // p + g + p
 
         // Cross-axis (horizontal)
         val expectedStackWidth =
             padding + kotlin.math.max(smallImageWidthMin, largeImageWidthMin) + padding
-        assertEquals(expectedStackWidth, verticalStack.horizontally.min)
-        assertEquals(padding + padding, verticalStack.horizontalSpacing.min) // p + p
+        assertThat(verticalStack.horizontally.min).isEqualTo(expectedStackWidth)
+        assertThat(verticalStack.horizontalSpacing.min).isEqualTo(padding + padding) // p + p
 
         // largeImage is not stretchable, so it takes its min height.
         // smallImage takes the rest.
         val spaceForChildren = targetHeight - verticalStack.verticalSpacing.min
         val expectedSmallImageHeight = spaceForChildren - largeImageHeightMin
-        assertEquals(expectedSmallImageHeight, verticalStack.list.get(0).vertically.min)
-        assertEquals(expectedSmallImageHeight, verticalStack.list.get(0).vertically.max)
-        assertEquals(largeImageHeightMin, verticalStack.list.get(1).vertically.min)
-        assertEquals(largeImageHeightMax, verticalStack.list.get(1).vertically.max) // Max remains
+        assertThat(verticalStack.list.get(0).vertically.min).isEqualTo(expectedSmallImageHeight)
+        assertThat(verticalStack.list.get(0).vertically.max).isEqualTo(expectedSmallImageHeight)
+        assertThat(verticalStack.list.get(1).vertically.min).isEqualTo(largeImageHeightMin)
+        assertThat(verticalStack.list.get(1).vertically.max).isEqualTo(largeImageHeightMax) // Max remains
     }
 
     // Given: A Horizontal stack configured with `vertically.stretchToFill = true`
@@ -319,24 +320,24 @@ class StackTest {
         val targetHeight = 200f
         horizontalStack.stretchVertically(targetHeight)
 
-        assertEquals(targetHeight, horizontalStack.vertically.min)
-        assertEquals(targetHeight, horizontalStack.vertically.max)
-        assertEquals(padding + padding, horizontalStack.verticalSpacing.min)
+        assertThat(horizontalStack.vertically.min).isEqualTo(targetHeight)
+        assertThat(horizontalStack.vertically.max).isEqualTo(targetHeight)
+        assertThat(horizontalStack.verticalSpacing.min).isEqualTo(padding + padding)
 
         // Main axis (horizontal)
         val expectedStackWidth =
             padding + smallImageWidthMin + gutter + largeImageWidthMin + padding
-        assertEquals(expectedStackWidth, horizontalStack.horizontally.min)
-        assertEquals(padding + gutter + padding, horizontalStack.horizontalSpacing.min)
+        assertThat(horizontalStack.horizontally.min).isEqualTo(expectedStackWidth)
+        assertThat(horizontalStack.horizontalSpacing.min).isEqualTo(padding + gutter + padding)
 
         // Both children will be stretched to targetHeight - vertical padding
         val heightForChildren = targetHeight - horizontalStack.verticalSpacing.min
-        assertEquals(heightForChildren, horizontalStack.list.first().vertically.min) // smallImage
-        assertEquals(heightForChildren, horizontalStack.list.first().vertically.max)
+        assertThat(horizontalStack.list.first().vertically.min).isEqualTo(heightForChildren) // smallImage
+        assertThat(horizontalStack.list.first().vertically.max).isEqualTo(heightForChildren)
 
         // the non-stretchable largeImage
-        assertEquals(largeImageHeightMin, horizontalStack.list.last().vertically.min)
-        assertEquals(largeImageHeightMax, horizontalStack.list.last().vertically.max)
+        assertThat(horizontalStack.list.last().vertically.min).isEqualTo(largeImageHeightMin)
+        assertThat(horizontalStack.list.last().vertically.max).isEqualTo(largeImageHeightMax)
     }
 
     // Given: A Horizontal stack and a Vertical stack, both initialized with default
@@ -366,12 +367,12 @@ class StackTest {
         verticalStack.stretchVertically(200f)
 
         // Dimensions should not change as stacks are not stretchable
-        assertEquals(originalHStackVertMin, horizontalStack.vertically.min)
-        assertEquals(originalVStackVertMin, verticalStack.vertically.min)
+        assertThat(horizontalStack.vertically.min).isEqualTo(originalHStackVertMin)
+        assertThat(verticalStack.vertically.min).isEqualTo(originalVStackVertMin)
 
         // Children dimensions also shouldn't change
-        assertEquals(smallImageHeightMin, horizontalStack.list.first().vertically.min)
-        assertEquals(largeImageHeightMin, verticalStack.list.last().vertically.min)
+        assertThat(horizontalStack.list.first().vertically.min).isEqualTo(smallImageHeightMin)
+        assertThat(verticalStack.list.last().vertically.min).isEqualTo(largeImageHeightMin)
     }
 
     // --- Nested Stack Tests ---
@@ -406,8 +407,8 @@ class StackTest {
         val expectedOuterVertMax =
             padding + horizontalInnerStack.vertically.max +
                     gutter + smallImage.vertically.max + padding
-        assertEquals(expectedOuterVertMin, verticalOuterStack.vertically.min)
-        assertEquals(expectedOuterVertMax, verticalOuterStack.vertically.max)
+        assertThat(verticalOuterStack.vertically.min).isEqualTo(expectedOuterVertMin)
+        assertThat(verticalOuterStack.vertically.max).isEqualTo(expectedOuterVertMax)
 
         // Outer Vertical Stack - Horizontal Dimension (cross-axis)
         val expectedOuterHorizMin =
@@ -420,8 +421,8 @@ class StackTest {
                 horizontalInnerStack.horizontally.max,
                 smallImage.horizontally.max
             ) + padding
-        assertEquals(expectedOuterHorizMin, verticalOuterStack.horizontally.min)
-        assertEquals(expectedOuterHorizMax, verticalOuterStack.horizontally.max)
+        assertThat(verticalOuterStack.horizontally.min).isEqualTo(expectedOuterHorizMin)
+        assertThat(verticalOuterStack.horizontally.max).isEqualTo(expectedOuterHorizMax)
     }
 
     // Given: A Vertical stack (verticalInnerStack) containing smallImage and largeImage.
@@ -454,8 +455,8 @@ class StackTest {
         val expectedOuterHorizMax =
             padding + verticalInnerStack.horizontally.max +
                     gutter + smallImage.horizontally.max + padding
-        assertEquals(expectedOuterHorizMin, horizontalOuterStack.horizontally.min)
-        assertEquals(expectedOuterHorizMax, horizontalOuterStack.horizontally.max)
+        assertThat(horizontalOuterStack.horizontally.min).isEqualTo(expectedOuterHorizMin)
+        assertThat(horizontalOuterStack.horizontally.max).isEqualTo(expectedOuterHorizMax)
 
         // Outer Horizontal Stack - Vertical Dimension (cross-axis)
         val expectedOuterVertMin =
@@ -468,8 +469,8 @@ class StackTest {
                 verticalInnerStack.vertically.max,
                 smallImage.vertically.max
             ) + padding
-        assertEquals(expectedOuterVertMin, horizontalOuterStack.vertically.min)
-        assertEquals(expectedOuterVertMax, horizontalOuterStack.vertically.max)
+        assertThat(horizontalOuterStack.vertically.min).isEqualTo(expectedOuterVertMin)
+        assertThat(horizontalOuterStack.vertically.max).isEqualTo(expectedOuterVertMax)
     }
 
     // Given: A vertically stretchable Horizontal inner stack (containing one vertically
@@ -512,7 +513,7 @@ class StackTest {
         val targetHeight = 300f
         verticalOuterStack.stretchVertically(targetHeight)
 
-        assertEquals(targetHeight, verticalOuterStack.vertically.min)
+        assertThat(verticalOuterStack.vertically.min).isEqualTo(targetHeight)
 
         // Calculate expected heights after stretching
         // Space for children in verticalOuterStack =
@@ -523,10 +524,8 @@ class StackTest {
         // smallImage (not stretchable) takes its min height
         // horizontalInnerStack (stretchable) takes the rest
         val expectedInnerStackHeight = spaceForOuterChildren - smallImage.vertically.min
-        assertEquals(
-            expectedInnerStackHeight,
-            (verticalOuterStack.list.first() as Stack).vertically.min
-        )
+        assertThat((verticalOuterStack.list.first() as Stack).vertically.min)
+            .isEqualTo(expectedInnerStackHeight)
 
         // Now, for the horizontalInnerStack, its children (stretchableSmallImage, largeImage)
         // share 'expectedInnerStackHeight'
@@ -537,21 +536,15 @@ class StackTest {
 
         // stretchableSmallImage (stretchable) takes this space
         // largeImage (not stretchable) is capped by its max
-        assertEquals(
-            spaceForInnerChildren,
-            (horizontalInnerStack.list.first() as Measurable).vertically.min
-        )
+        assertThat((horizontalInnerStack.list.first() as Measurable).vertically.min)
+            .isEqualTo(spaceForInnerChildren)
         // Corrected assertions for the non-stretchable largeImage:
         // smallImage (not stretchable)
-        assertEquals(
-            largeImageHeightMin,
-            (horizontalInnerStack.list.last() as Measurable).vertically.min
-        )
+        assertThat((horizontalInnerStack.list.last() as Measurable).vertically.min)
+            .isEqualTo(largeImageHeightMin)
         // smallImage (not stretchable)
-        assertEquals(
-            largeImageHeightMax,
-            (horizontalInnerStack.list.last() as Measurable).vertically.max
-        )
+        assertThat((horizontalInnerStack.list.last() as Measurable).vertically.max)
+            .isEqualTo(largeImageHeightMax)
     }
 
     // Given: An inner Horizontal stack containing a smallImage and a largeImage.
@@ -588,16 +581,12 @@ class StackTest {
         val expectedOuterHorizMax =
             padding + innerHorizontalStack.horizontally.max +
                     gutter + smallImage.horizontally.max + padding
-        assertEquals(
-            "OuterHStack Horiz Min",
-            expectedOuterHorizMin,
-            outerHorizontalStack.horizontally.min
-        )
-        assertEquals(
-            "OuterHStack Horiz Max",
-            expectedOuterHorizMax,
-            outerHorizontalStack.horizontally.max
-        )
+        assertWithMessage("OuterHStack Horiz Min")
+            .that(outerHorizontalStack.horizontally.min)
+            .isEqualTo(expectedOuterHorizMin)
+        assertWithMessage("OuterHStack Horiz Max")
+            .that(outerHorizontalStack.horizontally.max)
+            .isEqualTo(expectedOuterHorizMax)
 
         // Vertical Dimension (Cross Axis)
         // The height of the outer horizontal stack is determined by the tallest child
@@ -612,16 +601,12 @@ class StackTest {
                 innerHorizontalStack.vertically.max,
                 smallImage.vertically.max
             ) + padding
-        assertEquals(
-            "OuterHStack Vert Min",
-            expectedOuterVertMin,
-            outerHorizontalStack.vertically.min
-        )
-        assertEquals(
-            "OuterHStack Vert Max",
-            expectedOuterVertMax,
-            outerHorizontalStack.vertically.max
-        )
+        assertWithMessage("OuterHStack Vert Min")
+            .that(outerHorizontalStack.vertically.min)
+            .isEqualTo(expectedOuterVertMin)
+        assertWithMessage("OuterHStack Vert Max")
+            .that(outerHorizontalStack.vertically.max)
+            .isEqualTo(expectedOuterVertMax)
     }
 
     // Given: A Horizontal stack that is not stretchable (`stretchToFill = false`) and
@@ -657,71 +642,47 @@ class StackTest {
 
         // Since stack is not stretchToFill, its dimensions should be capped by its original max
         // after the increaseMin calls. The stretch calls won't expand it further.
-        assertEquals(
-            "Stack HMax after autoLayout",
-            originalStackHorizMax,
-            horizontalStack.horizontally.max
-        )
-        assertEquals(
-            "Stack VMax after autoLayout",
-            originalStackVertMax,
-            horizontalStack.vertically.max
-        )
+        assertWithMessage("Stack HMax after autoLayout")
+            .that(horizontalStack.horizontally.max)
+            .isEqualTo(originalStackHorizMax)
+        assertWithMessage("Stack VMax after autoLayout")
+            .that(horizontalStack.vertically.max)
+            .isEqualTo(originalStackVertMax)
         // Min might have increased up to max
-        assertEquals(
-            "Stack HMin after autoLayout",
-            originalStackHorizMax,
-            horizontalStack.horizontally.min
-        )
-        assertEquals(
-            "Stack VMin after autoLayout",
-            originalStackVertMax,
-            horizontalStack.vertically.min
-        )
+        assertWithMessage("Stack HMin after autoLayout")
+            .that(horizontalStack.horizontally.min)
+            .isEqualTo(originalStackHorizMax)
+        assertWithMessage("Stack VMin after autoLayout")
+            .that(horizontalStack.vertically.min)
+            .isEqualTo(originalStackVertMax)
 
 
         // Children, also not stretchToFill, should also be capped at their original max.
-        assertEquals(
-            "smallImage HMax after autoLayout",
-            originalItem1HorizMax,
-            smallImage.horizontally.max
-        )
-        assertEquals(
-            "smallImage VMax after autoLayout",
-            originalItem1VertMax,
-            smallImage.vertically.max
-        )
-        assertEquals(
-            "smallImage HMin after autoLayout",
-            originalItem1HorizMax,
-            smallImage.horizontally.min
-        )
-        assertEquals(
-            "smallImage VMin after autoLayout",
-            originalItem1VertMax,
-            smallImage.vertically.min
-        )
+        assertWithMessage("smallImage HMax after autoLayout")
+            .that(smallImage.horizontally.max)
+            .isEqualTo(originalItem1HorizMax)
+        assertWithMessage("smallImage VMax after autoLayout")
+            .that(smallImage.vertically.max)
+            .isEqualTo(originalItem1VertMax)
+        assertWithMessage("smallImage HMin after autoLayout")
+            .that(smallImage.horizontally.min)
+            .isEqualTo(originalItem1HorizMax)
+        assertWithMessage("smallImage VMin after autoLayout")
+            .that(smallImage.vertically.min)
+            .isEqualTo(originalItem1VertMax)
 
-        assertEquals(
-            "largeImage HMax after autoLayout",
-            originalItem2HorizMax,
-            largeImage.horizontally.max
-        )
-        assertEquals(
-            "largeImage VMax after autoLayout",
-            originalItem2VertMax,
-            largeImage.vertically.max
-        )
-        assertEquals(
-            "largeImage HMin after autoLayout",
-            originalItem2HorizMax,
-            largeImage.horizontally.min
-        )
-        assertEquals(
-            "largeImage VMin after autoLayout",
-            originalItem2VertMax,
-            largeImage.vertically.min
-        )
+        assertWithMessage("largeImage HMax after autoLayout")
+            .that(largeImage.horizontally.max)
+            .isEqualTo(originalItem2HorizMax)
+        assertWithMessage("largeImage VMax after autoLayout")
+            .that(largeImage.vertically.max)
+            .isEqualTo(originalItem2VertMax)
+        assertWithMessage("largeImage HMin after autoLayout")
+            .that(largeImage.horizontally.min)
+            .isEqualTo(originalItem2HorizMax)
+        assertWithMessage("largeImage VMin after autoLayout")
+            .that(largeImage.vertically.min)
+            .isEqualTo(originalItem2VertMax)
     }
 
     // Given: A Vertical stack that is not stretchable (`stretchToFill = false`) and
@@ -748,26 +709,18 @@ class StackTest {
 
         verticalStack.autoLayout(targetWidth, targetHeight)
 
-        assertEquals(
-            "Stack HMax after autoLayout",
-            originalStackHorizMax,
-            verticalStack.horizontally.max
-        )
-        assertEquals(
-            "Stack VMax after autoLayout",
-            originalStackVertMax,
-            verticalStack.vertically.max
-        )
-        assertEquals(
-            "Stack HMin after autoLayout",
-            originalStackHorizMax,
-            verticalStack.horizontally.min
-        )
-        assertEquals(
-            "Stack VMin after autoLayout",
-            originalStackVertMax,
-            verticalStack.vertically.min
-        )
+        assertWithMessage("Stack HMax after autoLayout")
+            .that(verticalStack.horizontally.max)
+            .isEqualTo(originalStackHorizMax)
+        assertWithMessage("Stack VMax after autoLayout")
+            .that(verticalStack.vertically.max)
+            .isEqualTo(originalStackVertMax)
+        assertWithMessage("Stack HMin after autoLayout")
+            .that(verticalStack.horizontally.min)
+            .isEqualTo(originalStackHorizMax)
+        assertWithMessage("Stack VMin after autoLayout")
+            .that(verticalStack.vertically.min)
+            .isEqualTo(originalStackVertMax)
     }
 
 
@@ -815,16 +768,12 @@ class StackTest {
         horizontalStack.autoLayout(targetWidth, targetHeight)
 
         // Stack should stretch to targetWidth
-        assertEquals(
-            "Stack HMin after autoLayout",
-            targetWidth,
-            horizontalStack.horizontally.min
-        )
-        assertEquals(
-            "Stack HMax after autoLayout",
-            targetWidth,
-            horizontalStack.horizontally.max
-        )
+        assertWithMessage("Stack HMin after autoLayout")
+            .that(horizontalStack.horizontally.min)
+            .isEqualTo(targetWidth)
+        assertWithMessage("Stack HMax after autoLayout")
+            .that(horizontalStack.horizontally.max)
+            .isEqualTo(targetWidth)
 
         // Stack's vertical dimension will be affected by increaseVerticalMin(targetHeight)
         // and then stretchVertically(targetHeight). If stack.vertically.stretchToFill
@@ -837,29 +786,23 @@ class StackTest {
         val finalStackHeight = kotlin.math.min(expectedStackHeightAfterIncrease, targetHeight)
         // However, increaseVerticalMin in HorizontalStack updates items first, then recalculates.
         // The stack's own vertically.min/max will be based on children's max height + padding.
-        assertEquals(
-            "Stack VMin after autoLayout",
-            expectedStackHeightAfterIncrease,
-            horizontalStack.vertically.min
-        )
+        assertWithMessage("Stack VMin after autoLayout")
+            .that(horizontalStack.vertically.min)
+            .isEqualTo(expectedStackHeightAfterIncrease)
 
 
         // Fixed child's width should be its max (due to increaseHorizontalMin)
-        assertEquals(
-            "FixedChild HMin",
-            largeImageWidthMax,
-            fixedChild.horizontally.min
-        )
+        assertWithMessage("FixedChild HMin")
+            .that(fixedChild.horizontally.min)
+            .isEqualTo(largeImageWidthMax)
 
         // Stretchable child should take remaining width
         val spaceForChildrenContent = targetWidth - horizontalStack.horizontalSpacing.min // p+g+p
         // or fixedChild.horizontally.max
         val expectedStretchableChildWidth = spaceForChildrenContent - fixedChild.horizontally.min
-        assertEquals(
-            "StretchableChild HMin",
-            expectedStretchableChildWidth,
-            stretchableChild.horizontally.min
-        )
+        assertWithMessage("StretchableChild HMin")
+            .that(stretchableChild.horizontally.min)
+            .isEqualTo(expectedStretchableChildWidth)
     }
 
     // Given: A Vertical stack configured to be stretchable in its main (vertical) axis
@@ -900,39 +843,29 @@ class StackTest {
 
         verticalStack.autoLayout(targetWidth, targetHeight)
 
-        assertEquals(
-            "Stack VMin after autoLayout",
-            targetHeight,
-            verticalStack.vertically.min
-        )
-        assertEquals(
-            "Stack VMax after autoLayout",
-            targetHeight,
-            verticalStack.vertically.max
-        )
+        assertWithMessage("Stack VMin after autoLayout")
+            .that(verticalStack.vertically.min)
+            .isEqualTo(targetHeight)
+        assertWithMessage("Stack VMax after autoLayout")
+            .that(verticalStack.vertically.max)
+            .isEqualTo(targetHeight)
 
         // Stack's horizontal dimension
-        assertEquals(
-            "Stack HMin after autoLayout",
-            expectedStackWidthAfterIncrease,
-            verticalStack.horizontally.min
-        )
+        assertWithMessage("Stack HMin after autoLayout")
+            .that(verticalStack.horizontally.min)
+            .isEqualTo(expectedStackWidthAfterIncrease)
 
         // Fixed child's height should be its max
-        assertEquals(
-            "FixedChild VMin",
-            largeImageHeightMax,
-            fixedChild.vertically.min
-        )
+        assertWithMessage("FixedChild VMin")
+            .that(fixedChild.vertically.min)
+            .isEqualTo(largeImageHeightMax)
 
         // Stretchable child should take remaining height
         val spaceForChildrenContent = targetHeight - verticalStack.verticalSpacing.min // p+g+p
         val expectedStretchableChildHeight = spaceForChildrenContent - fixedChild.vertically.min
-        assertEquals(
-            "StretchableChild VMin",
-            expectedStretchableChildHeight,
-            stretchableChild.vertically.min
-        )
+        assertWithMessage("StretchableChild VMin")
+            .that(stretchableChild.vertically.min)
+            .isEqualTo(expectedStretchableChildHeight)
     }
 
     // Given: A Horizontal stack configured to be stretchable in its cross (vertical)
@@ -976,42 +909,32 @@ class StackTest {
         horizontalStack.autoLayout(targetWidth, targetHeight)
 
         // Stack should stretch vertically to targetHeight
-        assertEquals(
-            "Stack VMin after autoLayout",
-            targetHeight,
-            horizontalStack.vertically.min
-        )
-        assertEquals(
-            "Stack VMax after autoLayout",
-            targetHeight,
-            horizontalStack.vertically.max
-        )
+        assertWithMessage("Stack VMin after autoLayout")
+            .that(horizontalStack.vertically.min)
+            .isEqualTo(targetHeight)
+        assertWithMessage("Stack VMax after autoLayout")
+            .that(horizontalStack.vertically.max)
+            .isEqualTo(targetHeight)
 
         // Stack's horizontal dimension
-        assertEquals(
-            "Stack HMin after autoLayout",
-            expectedStackWidthAfterIncrease,
-            horizontalStack.horizontally.min
-        )
+        assertWithMessage("Stack HMin after autoLayout")
+            .that(horizontalStack.horizontally.min)
+            .isEqualTo(expectedStackWidthAfterIncrease)
 
 
         // Child1 (stretchable vertically) should take up available height within padding
         val heightForChildrenContent = targetHeight - horizontalStack.verticalSpacing.min // p+p
-        assertEquals(
-            "Child1 VMin",
-            heightForChildrenContent,
-            child1.vertically.min
-        )
+        assertWithMessage("Child1 VMin")
+            .that(child1.vertically.min)
+            .isEqualTo(heightForChildrenContent)
 
         // Child2 (not stretchable vertically) should be its max height
         // (due to increaseVerticalMin) or targetHeight if smaller, but
         // increaseVerticalMin logic in HorizontalStack is complex.
         // After stretchVertically, child2.stretchVertically(heightForChildrenContent) is called.
         // If child2 is not stretchToFill, its Resizable.stretchTo will cap it.
-        assertEquals(
-            "Child2 VMin",
-            largeImageHeightMax,
-            child2.vertically.min
-        )
+        assertWithMessage("Child2 VMin")
+            .that(child2.vertically.min)
+            .isEqualTo(largeImageHeightMax)
     }
 }
